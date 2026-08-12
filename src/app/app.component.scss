@@ -1,0 +1,22 @@
+.dashboard {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  background-color: hsl(0, 67%, 51%);
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 18px;
+    margin: 12px 0;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    background-color: hsl(0, 67%, 51%);
+  }
+}
