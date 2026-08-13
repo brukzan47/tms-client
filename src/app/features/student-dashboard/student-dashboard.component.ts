@@ -1,75 +1,93 @@
 import {
   Component,
   computed,
+  inject,
   signal
 } from '@angular/core';
 
-import { Course } from '../../models/course.model';
-import { CourseCardComponent } from '../../ui/course-card/course-card';
+import {
+  rxResource
+} from '@angular/core/rxjs-interop';
+
+import {
+  RouterLink
+} from '@angular/router';
+
+import {
+  CommonModule
+} from '@angular/common';
+
+import {
+  Course
+} from '../../models/course.model';
+
+import {
+  CourseCardComponent
+} from '../../ui/course-card/course-card';
+
+import {
+  CourseService
+} from '../../services/course.service';
 
 @Component({
   selector: 'app-student-dashboard',
   standalone: true,
+
   imports: [
-    CourseCardComponent
+    CommonModule,
+    CourseCardComponent,
+    RouterLink
   ],
-  templateUrl: './student-dashboard.component.html',
-  styleUrl: './student-dashboard.component.scss'
+
+  templateUrl:
+    './student-dashboard.component.html',
+
+  styleUrl:
+    './student-dashboard.component.scss'
 })
 export class StudentDashboardComponent {
 
-  studentName = signal('Liya Kebede');
+  private api =
+    inject(CourseService);
 
-  earnedCredits = signal(45);
+  studentName =
+    signal('Liya Kebede');
 
-  graduationStatus = computed(() =>
-    this.earnedCredits() >= 120
-      ? 'Eligible for Graduation'
-      : 'In Progress'
-  );
+  earnedCredits =
+    signal(45);
 
-  selectedCourse = signal<Course | null>(null);
+  graduationStatus =
+    computed(() =>
+      this.earnedCredits() >= 120
+        ? 'Eligible for Graduation'
+        : 'In Progress'
+    );
 
-  availableCourses = signal<Course[]>([
-    {
-      id: 1,
-      title: 'Advanced Java Services',
-      code: 'CSE-101',
-      maxCapacity: 30,
-      enrollmentCount: 10
-    },
-    {
-      id: 2,
-      title: 'Angular UI Lab',
-      code: 'CSE-210',
-      maxCapacity: 25,
-      enrollmentCount: 25
-    },
-    {
-      id: 3,
-      title: 'Database Design',
-      code: 'CSE-305',
-      maxCapacity: 20,
-      enrollmentCount: 18
-    },
-    {
-      id: 4,
-      title: 'API Security Workshop',
-      code: 'CSE-420',
-      maxCapacity: 40,
-      enrollmentCount: 15
-    }
-  ]);
+  selectedCourse =
+    signal<Course | null>(null);
+
+  coursesResource =
+    rxResource({
+      stream: () =>
+        this.api.getAll()
+    });
 
   registerForClass(): void {
+
     this.earnedCredits.update(
-      credits => credits + 3
+      credits =>
+        credits + 3
     );
+
   }
 
-  handleEnroll(course: Course): void {
+  handleEnroll(
+    course: Course
+  ): void {
 
-    this.selectedCourse.set(course);
+    this.selectedCourse.set(
+      course
+    );
 
     console.log(
       'Enrollment requested for:',

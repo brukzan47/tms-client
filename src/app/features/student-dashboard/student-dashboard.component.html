@@ -1,81 +1,29 @@
-<div class="dashboard">
+<h2>Course Catalog</h2>
 
-  <h1>
-    Welcome, {{ studentName() }}
-  </h1>
+<ng-container *ngIf="coursesResource.isLoading(); else notLoading">
+  <div class="spinner">Fetching courses from the server...</div>
+</ng-container>
 
-  <p>
-    Credits Earned: {{ earnedCredits() }}
-  </p>
+<ng-template #notLoading>
+  <ng-container *ngIf="coursesResource.error(); else showCourses">
+    <div class="error">Could not load courses. Make sure your .NET API is running.</div>
+  </ng-container>
+</ng-template>
 
-  <p>
-    Graduation Status:
-    {{ graduationStatus() }}
-  </p>
+<ng-template #showCourses>
+  <div class="grid">
+    <ng-container *ngIf="(coursesResource.value() || []).length > 0; else noCourses">
+      <ng-container *ngFor="let course of coursesResource.value()!">
+        <tms-course-card [course]="course" (enrollClicked)="handleEnroll($event)"></tms-course-card>
+      </ng-container>
+    </ng-container>
 
-  <button (click)="registerForClass()">
-    Register for a Class (+3 credits)
-  </button>
+    <ng-template #noCourses>
+      <p>No courses are available this term.</p>
+    </ng-template>
+  </div>
+</ng-template>
 
-
-  <hr>
-
-
-  <h2>Course Catalog</h2>
-
-  @if (availableCourses().length === 0) {
-
-    <div class="empty-state">
-
-      <p>
-        No courses are available this term.
-        Check back during registration.
-      </p>
-
-    </div>
-
-  } @else {
-
-    <div class="grid">
-
-      @for (
-        course of availableCourses();
-        track course.id
-      ) {
-
-        <tms-course-card
-          [course]="course"
-          (enrollClicked)="handleEnroll($event)"
-        />
-
-      } @empty {
-
-        <p>
-          No results match your search.
-        </p>
-
-      }
-
-    </div>
-
-  }
-
-
-  @if (selectedCourse(); as picked) {
-
-    <p
-      class="selection-hint"
-      role="status"
-    >
-      Last enrollment request:
-
-      <strong>
-        {{ picked.title }}
-      </strong>
-
-      ({{ picked.code }})
-    </p>
-
-  }
-
-</div>
+<p *ngIf="selectedCourse as picked" class="selection-hint" role="status">
+  Last enrollment request: <strong>{{ picked.title }}</strong> ({{ picked.code }})
+</p>

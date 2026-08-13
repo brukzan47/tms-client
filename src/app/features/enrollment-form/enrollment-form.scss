@@ -1,0 +1,38 @@
+:host {
+  display: block;
+  max-width: 700px;
+  margin: 30px auto;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+input,
+textarea {
+  padding: 10px;
+}
+
+button {
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.error {
+  display: block;
+  font-size: 14px;
+}
+
+.success {
+  padding: 15px;
+}
+
+.backup-row {
+  display: flex;
+  gap: 10px;
+}
