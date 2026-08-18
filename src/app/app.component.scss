@@ -1,22 +1,22 @@
-.dashboard {
-  max-width: 600px;
-  margin: 50px auto;
-  padding: 30px;
-  background-color: hsl(0, 67%, 51%);
+.command-center {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  padding: 24px;
+  background: #f8fafc;
+  min-height: 100vh;
+}
 
-  h1 {
-    margin-bottom: 20px;
+.left-panel,
+.right-panel {
+  background: white;
+  border-radius: 12px;
+}
+
+@media (max-width: 900px) {
+
+  .command-center {
+    grid-template-columns: 1fr;
   }
 
-  p {
-    font-size: 18px;
-    margin: 12px 0;
-  }
-
-  button {
-    margin-top: 20px;
-    padding: 10px 20px;
-    cursor: pointer;
-    background-color: hsl(0, 67%, 51%);
-  }
 }

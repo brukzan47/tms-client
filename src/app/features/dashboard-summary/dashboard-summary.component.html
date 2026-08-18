@@ -1,0 +1,29 @@
+<section class="dashboard-summary">
+
+  <h2>Dashboard Summary</h2>
+
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <span>Total Enrollments</span>
+      <strong>{{ store.totalCount() }}</strong>
+    </div>
+
+    <div class="summary-card pending">
+      <span>Pending</span>
+      <strong>{{ store.pendingCount() }}</strong>
+    </div>
+
+    <div class="summary-card approved">
+      <span>Approved</span>
+      <strong>{{ store.approvedCount() }}</strong>
+    </div>
+
+    <div class="summary-card rejected">
+      <span>Rejected</span>
+      <strong>{{ store.rejectedCount() }}</strong>
+    </div>
+
+  </div>
+
+</section>

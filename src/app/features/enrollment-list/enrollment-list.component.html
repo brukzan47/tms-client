@@ -1,0 +1,136 @@
+<section class="enrollment-list">
+
+  <div class="header">
+
+    <div>
+      <h2>Enrollment List</h2>
+      <p>Manage student enrollment requests.</p>
+    </div>
+
+    <button
+      type="button"
+      (click)="store.loadEnrollments()"
+      [disabled]="store.isLoading()"
+    >
+      Refresh
+    </button>
+
+  </div>
+
+
+  @if (store.isLoading()) {
+    <div class="loading">
+      Loading enrollments...
+    </div>
+  }
+
+
+  @if (store.error()) {
+    <div class="error">
+      {{ store.error() }}
+    </div>
+  }
+
+
+  <div class="stats">
+
+    <div class="stat-card">
+      <span>Total</span>
+      <strong>{{ store.totalCount() }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Pending</span>
+      <strong>{{ store.pendingCount() }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Approved</span>
+      <strong>{{ store.approvedCount() }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Rejected</span>
+      <strong>{{ store.rejectedCount() }}</strong>
+    </div>
+
+  </div>
+
+
+  <div class="enrollment-container">
+
+    @for (
+      enrollment of store.entities();
+      track enrollment.id
+    ) {
+
+      <div class="enrollment-card">
+
+        <div class="student-info">
+
+          <h3>
+            {{ enrollment.studentName }}
+          </h3>
+
+          <p>
+            Student ID: {{ enrollment.studentId }}
+          </p>
+
+        </div>
+
+
+        <div class="course-info">
+
+          <strong>
+            {{ enrollment.courseName }}
+          </strong>
+
+          <span>
+            Course ID: {{ enrollment.courseId }}
+          </span>
+
+        </div>
+
+
+        <div class="status-section">
+
+          <span
+            class="status"
+            [class.pending]="enrollment.status === 'Pending'"
+            [class.approved]="enrollment.status === 'Approved'"
+            [class.rejected]="enrollment.status === 'Rejected'"
+          >
+            {{ enrollment.status }}
+          </span>
+
+          @if (enrollment.status === 'Pending') {
+
+            <button
+              type="button"
+              (click)="onApprove(enrollment.id)"
+            >
+              Approve
+            </button>
+
+          }
+
+        </div>
+
+      </div>
+
+    }
+    @empty {
+
+      @if (!store.isLoading()) {
+
+        <div class="empty">
+          No enrollments found.
+        </div>
+
+      }
+
+    }
+
+  </div>
+
+</section>

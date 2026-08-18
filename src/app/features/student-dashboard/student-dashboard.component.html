@@ -24,6 +24,6 @@
   </div>
 </ng-template>
 
-<p *ngIf="selectedCourse as picked" class="selection-hint" role="status">
+<p *ngIf="selectedCourse() as picked" class="selection-hint" role="status">
   Last enrollment request: <strong>{{ picked.title }}</strong> ({{ picked.code }})
 </p>

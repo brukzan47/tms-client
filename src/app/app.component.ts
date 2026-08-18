@@ -1,10 +1,14 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { DashboardSummaryComponent } from './features/dashboard-summary/dashboard-summary.component';
+import { EnrollmentListComponent } from './features/enrollment-list/enrollment-list.component';
 
 @Component({
   standalone: true,
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [
+    EnrollmentListComponent,
+    DashboardSummaryComponent
+  ],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })

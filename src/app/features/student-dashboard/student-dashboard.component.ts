@@ -10,10 +10,6 @@ import {
 } from '@angular/core/rxjs-interop';
 
 import {
-  RouterLink
-} from '@angular/router';
-
-import {
   CommonModule
 } from '@angular/common';
 
@@ -35,8 +31,7 @@ import {
 
   imports: [
     CommonModule,
-    CourseCardComponent,
-    RouterLink
+    CourseCardComponent
   ],
 
   templateUrl:
