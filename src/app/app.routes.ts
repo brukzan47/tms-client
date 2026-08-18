@@ -4,33 +4,29 @@ export const routes: Routes = [
 
   {
     path: 'dashboard',
+
     loadComponent: () =>
       import(
-        './features/student-dashboard/student-dashboard.component'
-      ).then(
-        m => m.StudentDashboardComponent
+        './features/instructor-dashboard/instructor-dashboard.component'
+      )
+      .then(
+        m => m.InstructorDashboardComponent
       )
   },
 
+
   {
-    path: 'courses/:id',
+    path: 'enrollments',
+
     loadComponent: () =>
       import(
-        './features/course-detail/course-detail'
-      ).then(
-        m => m.CourseDetailComponent
+        './features/enrollment-list/enrollment-list.component'
+      )
+      .then(
+        m => m.EnrollmentListComponent
       )
   },
 
-  {
-    path: 'enroll',
-    loadComponent: () =>
-      import(
-        './features/enrollment-form/enrollment-form'
-      ).then(
-        m => m.EnrollmentFormComponent
-      )
-  },
 
   {
     path: '',

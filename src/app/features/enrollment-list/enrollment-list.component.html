@@ -1,136 +1,163 @@
-<section class="enrollment-list">
+<section class="enrollment-page">
 
-  <div class="header">
-
-    <div>
-      <h2>Enrollment List</h2>
-      <p>Manage student enrollment requests.</p>
-    </div>
-
-    <button
-      type="button"
-      (click)="store.loadEnrollments()"
-      [disabled]="store.isLoading()"
-    >
-      Refresh
-    </button>
-
-  </div>
+  <h1>Enrollment Records</h1>
 
 
   @if (store.isLoading()) {
+
     <div class="loading">
       Loading enrollments...
     </div>
+
   }
 
 
   @if (store.error()) {
+
     <div class="error">
       {{ store.error() }}
     </div>
+
   }
 
 
-  <div class="stats">
+  <div class="table-container">
 
-    <div class="stat-card">
-      <span>Total</span>
-      <strong>{{ store.totalCount() }}</strong>
-    </div>
+    <table
+      mat-table
+      [dataSource]="dataSource"
+      matSort
+    >
 
-    <div class="stat-card">
-      <span>Pending</span>
-      <strong>{{ store.pendingCount() }}</strong>
-    </div>
+      <!-- Student -->
 
-    <div class="stat-card">
-      <span>Approved</span>
-      <strong>{{ store.approvedCount() }}</strong>
-    </div>
+      <ng-container matColumnDef="studentName">
 
-    <div class="stat-card">
-      <span>Rejected</span>
-      <strong>{{ store.rejectedCount() }}</strong>
-    </div>
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+        >
+          Student
+        </th>
 
-  </div>
+        <td
+          mat-cell
+          *matCellDef="let row"
+        >
+          {{ row.studentName }}
+        </td>
 
-
-  <div class="enrollment-container">
-
-    @for (
-      enrollment of store.entities();
-      track enrollment.id
-    ) {
-
-      <div class="enrollment-card">
-
-        <div class="student-info">
-
-          <h3>
-            {{ enrollment.studentName }}
-          </h3>
-
-          <p>
-            Student ID: {{ enrollment.studentId }}
-          </p>
-
-        </div>
+      </ng-container>
 
 
-        <div class="course-info">
+      <!-- Course -->
 
-          <strong>
-            {{ enrollment.courseName }}
-          </strong>
+      <ng-container matColumnDef="courseName">
 
-          <span>
-            Course ID: {{ enrollment.courseId }}
-          </span>
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+        >
+          Course
+        </th>
 
-        </div>
+        <td
+          mat-cell
+          *matCellDef="let row"
+        >
+          {{ row.courseName }}
+        </td>
+
+      </ng-container>
 
 
-        <div class="status-section">
+      <!-- Status -->
+
+      <ng-container matColumnDef="status">
+
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+          mat-sort-header
+        >
+          Status
+        </th>
+
+        <td
+          mat-cell
+          *matCellDef="let row"
+        >
 
           <span
-            class="status"
-            [class.pending]="enrollment.status === 'Pending'"
-            [class.approved]="enrollment.status === 'Approved'"
-            [class.rejected]="enrollment.status === 'Rejected'"
+            class="status-badge"
+            [class.approved]="row.status === 'Approved'"
+            [class.pending]="row.status === 'Pending'"
+            [class.rejected]="row.status === 'Rejected'"
           >
-            {{ enrollment.status }}
+            {{ row.status }}
           </span>
 
-          @if (enrollment.status === 'Pending') {
+        </td>
+
+      </ng-container>
+
+
+      <!-- Actions -->
+
+      <ng-container matColumnDef="actions">
+
+        <th
+          mat-header-cell
+          *matHeaderCellDef
+        >
+          Actions
+        </th>
+
+        <td
+          mat-cell
+          *matCellDef="let row"
+        >
+
+          @if (row.status === 'Pending') {
 
             <button
               type="button"
-              (click)="onApprove(enrollment.id)"
+              (click)="onApprove(row.id)"
             >
               Approve
             </button>
 
           }
 
-        </div>
+        </td>
 
-      </div>
+      </ng-container>
 
-    }
-    @empty {
 
-      @if (!store.isLoading()) {
+      <tr
+        mat-header-row
+        *matHeaderRowDef="displayedColumns"
+      ></tr>
 
-        <div class="empty">
-          No enrollments found.
-        </div>
 
-      }
+      <tr
+        mat-row
+        *matRowDef="let row; columns: displayedColumns"
+      ></tr>
 
-    }
+
+    </table>
 
   </div>
+
+
+  <mat-paginator
+    [pageSize]="10"
+    [pageSizeOptions]="[10, 25, 50]"
+    showFirstLastButtons
+  >
+  </mat-paginator>
 
 </section>
