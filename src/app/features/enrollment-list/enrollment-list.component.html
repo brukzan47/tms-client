@@ -2,6 +2,10 @@
   <p>Loading enrollments...</p>
 }
 
+@if (!store.isLoading() && store.entities().length === 0 && !store.error()) {
+  <p class="empty-state">No enrollments found.</p>
+}
+
 @for (enrollment of store.entities(); track enrollment.id) {
   <div class="enrollment-card">
 

@@ -1,5 +1,5 @@
 import {
-  Service,
+  Injectable,
   inject
 } from '@angular/core';
 
@@ -13,37 +13,20 @@ import {
 
 import {
   Course,
-  CourseDetail
+  CourseDetail,
+  PagedResponse
 } from '../models/course.model';
 
-interface V2CourseResponse {
-  data: Course[];
-
-  meta: {
-    totalCount: number;
-    page: number;
-    pageSize: number;
-    totalPages: number;
-    hasNext: boolean;
-    hasPrevious: boolean;
-  };
-
-  links: {
-    self: string;
-    next: string | null;
-    prev: string | null;
-    enroll: string;
-  };
-}
-
-@Service()
+@Injectable({
+  providedIn: 'root'
+})
 export class CourseService {
 
   private http =
     inject(HttpClient);
 
   private baseUrl =
-    'https://localhost:5001/api/v2/courses';
+    'https://localhost:7180/api/courses';
 
   getAll(
     page = 1,
@@ -51,7 +34,7 @@ export class CourseService {
   ) {
 
     return this.http
-      .get<V2CourseResponse>(
+      .get<PagedResponse<Course>>(
         this.baseUrl,
         {
           params: {
@@ -63,7 +46,7 @@ export class CourseService {
       )
       .pipe(
         map(response =>
-          response.data
+          response.items
         )
       );
   }
