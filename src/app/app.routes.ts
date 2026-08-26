@@ -2,6 +2,25 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
 
+  // ============================
+  // LOGIN
+  // ============================
+  {
+    path: 'login',
+
+    loadComponent: () =>
+      import(
+        './features/login/login.component'
+      )
+      .then(
+        m => m.LoginComponent
+      )
+  },
+
+
+  // ============================
+  // DASHBOARD
+  // ============================
   {
     path: 'dashboard',
 
@@ -15,6 +34,9 @@ export const routes: Routes = [
   },
 
 
+  // ============================
+  // ENROLLMENT
+  // ============================
   {
     path: 'enroll',
 
@@ -28,10 +50,22 @@ export const routes: Routes = [
   },
 
 
+  // ============================
+  // DEFAULT
+  // ============================
   {
     path: '',
-    redirectTo: 'dashboard',
+    redirectTo: 'login',
     pathMatch: 'full'
+  },
+
+
+  // ============================
+  // UNKNOWN ROUTES
+  // ============================
+  {
+    path: '**',
+    redirectTo: 'login'
   }
 
 ];
