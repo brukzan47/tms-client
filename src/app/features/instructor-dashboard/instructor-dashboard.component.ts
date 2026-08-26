@@ -7,13 +7,14 @@ import {
 import { EnrollmentStore } from '../../store/enrollment.store';
 
 import { AnalyticsChartComponent } from '../../ui/analytics-chart/analytics-chart.component';
+import { EnrollmentListComponent } from '../enrollment-list/enrollment-list.component';
 
 @Component({
   selector: 'tms-instructor-dashboard',
   standalone: true,
 
   imports: [
-    AnalyticsChartComponent
+    AnalyticsChartComponent, EnrollmentListComponent
   ],
 
   templateUrl: './instructor-dashboard.component.html',

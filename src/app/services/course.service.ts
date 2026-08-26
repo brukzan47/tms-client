@@ -1,62 +1,17 @@
-import {
-  Injectable,
-  inject
-} from '@angular/core';
-
-import {
-  HttpClient
-} from '@angular/common/http';
-
-import {
-  map
-} from 'rxjs/operators';
-
-import {
-  Course,
-  CourseDetail,
-  PagedResponse
-} from '../models/course.model';
-
-@Injectable({
-  providedIn: 'root'
-})
+import { Service, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { map } from 'rxjs/operators';
+import { environment } from '../../environments/environment';
+import { Course, PagedResponse } from '../models/course.model';
+@Service()
 export class CourseService {
-
-  private http =
-    inject(HttpClient);
-
-  private baseUrl =
-    'https://localhost:7180/api/courses';
-
-  getAll(
-    page = 1,
-    pageSize = 50
-  ) {
-
-    return this.http
-      .get<PagedResponse<Course>>(
-        this.baseUrl,
-        {
-          params: {
-            page: page.toString(),
-            pageSize:
-              pageSize.toString()
-          }
-        }
-      )
-      .pipe(
-        map(response =>
-          response.items
-        )
-      );
-  }
-
-  getById(id: string) {
-
-    return this.http
-      .get<CourseDetail>(
-        `${this.baseUrl}/${id}`
-      );
-
-  }
+private http = inject(HttpClient);
+private readonly base = `${environment.apiUrl}/courses`;
+getAll() {
+return this.http
+.get<PagedResponse<Course>>(this.base, {
+params: { page: '1', pageSize: '50' }
+})
+.pipe(map(response => response.items));
+}
 }

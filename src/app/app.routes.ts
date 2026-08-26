@@ -16,14 +16,14 @@ export const routes: Routes = [
 
 
   {
-    path: 'enrollments',
+    path: 'enroll',
 
     loadComponent: () =>
       import(
-        './features/enrollment-list/enrollment-list.component'
+        './features/enrollment-form/enrollment-form'
       )
       .then(
-        m => m.EnrollmentListComponent
+        m => m.EnrollmentFormComponent
       )
   },
 

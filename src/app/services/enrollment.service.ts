@@ -49,4 +49,5 @@ export class EnrollmentService {
 
     return candidates.find(Array.isArray) ?? [];
   }
+  
 }
