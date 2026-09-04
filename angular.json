@@ -69,7 +69,8 @@
               "buildTarget": "tms-client:build:production"
             },
             "development": {
-              "buildTarget": "tms-client:build:development"
+              "buildTarget": "tms-client:build:development",
+              "hmr": false
             }
           },
           "defaultConfiguration": "development"

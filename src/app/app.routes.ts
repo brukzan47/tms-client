@@ -2,67 +2,56 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
 
-  // ============================
-  // LOGIN
-  // ============================
   {
     path: 'login',
 
     loadComponent: () =>
       import(
         './features/login/login.component'
-      )
-      .then(
+      ).then(
         m => m.LoginComponent
       )
   },
 
-
-  // ============================
-  // DASHBOARD
-  // ============================
   {
     path: 'dashboard',
 
     loadComponent: () =>
       import(
         './features/instructor-dashboard/instructor-dashboard.component'
-      )
-      .then(
+      ).then(
         m => m.InstructorDashboardComponent
       )
   },
 
-
-  // ============================
-  // ENROLLMENT
-  // ============================
   {
     path: 'enroll',
 
     loadComponent: () =>
       import(
         './features/enrollment-form/enrollment-form'
-      )
-      .then(
+      ).then(
         m => m.EnrollmentFormComponent
       )
   },
 
+  {
+    path: 'enrollments',
 
-  // ============================
-  // DEFAULT
-  // ============================
+    loadComponent: () =>
+      import(
+        './features/enrollment-list/enrollment-list.component'
+      ).then(
+        m => m.EnrollmentListComponent
+      )
+  },
+
   {
     path: '',
     redirectTo: 'login',
     pathMatch: 'full'
   },
 
-
-  // ============================
-  // UNKNOWN ROUTES
-  // ============================
   {
     path: '**',
     redirectTo: 'login'

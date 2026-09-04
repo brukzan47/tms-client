@@ -59,15 +59,33 @@
       Actions
     </th>
 
-    <td mat-cell *matCellDef="let row">
-      @if (row.status === 'Pending') {
+    <td mat-cell *matCellDef="let row" class="actions-cell">
+      <div class="actions-container">
+        @if (row.status === 'Pending') {
+          <button
+            mat-raised-button
+            color="accent"
+            type="button"
+            (click)="onApprove(row.id)"
+            class="approve-btn"
+          >
+            ✓ Approve
+          </button>
+        }
+        @if (row.status === 'Approved') {
+          <span class="status-approved">✓ Approved</span>
+        }
         <button
+          mat-raised-button
+          color="warn"
           type="button"
-          (click)="store.approveEnrollment(row.id)"
+          (click)="onDelete(row.id)"
+          class="delete-btn"
+          title="Delete this enrollment"
         >
-          Approve
+          🗑️ Delete
         </button>
-      }
+      </div>
     </td>
   </ng-container>
 

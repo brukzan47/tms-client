@@ -1,53 +1,73 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
-import { Enrollment } from '../models/enrollment.model';
+import {
+  HttpClient
+} from '@angular/common/http';
 
-type EnrollmentListResponse =
-  | Enrollment[]
-  | {
-      entities?: unknown;
-      items?: unknown;
-      data?: unknown;
-      value?: unknown;
-      $values?: unknown;
-    };
+import {
+  Observable
+} from 'rxjs';
+
+import {
+  Enrollment
+} from '../models/enrollment.model';
+
+export interface EnrollStudentRequest {
+  studentId: number;
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class EnrollmentService {
-  private http = inject(HttpClient);
-  private baseUrl = 'https://localhost:7180/api/v2/enrollments';
+
+  private readonly http =
+    inject(HttpClient);
+
+  private readonly baseUrl =
+    'https://localhost:7180/api/v1/enrollments';
+
+  // ========================================================
+  // GET ALL
+  // ========================================================
 
   getAll(): Observable<Enrollment[]> {
-    return this.http
-      .get<EnrollmentListResponse>(this.baseUrl)
-      .pipe(
-        map((response) =>
-          this.toEnrollmentArray(response)
-        )
-      );
+    return this.http.get<Enrollment[]>(this.baseUrl);
   }
 
-  approve(id: string): Observable<void> {
-    return this.http.post<void>(`${this.baseUrl}/${id}/approve`, {});
+  // ========================================================
+  // GET BY ID
+  // ========================================================
+
+  getById(
+    enrollmentId: number | string
+  ): Observable<Enrollment> {
+    return this.http.get<Enrollment>(
+      `${this.baseUrl}/${enrollmentId}`
+    );
   }
 
-  private toEnrollmentArray(response: EnrollmentListResponse): Enrollment[] {
-    if (Array.isArray(response)) {
-      return response;
-    }
+  // ========================================================
+  // APPROVE
+  // ========================================================
 
-    const candidates = [
-      response.entities,
-      response.items,
-      response.data,
-      response.value,
-      response.$values
-    ];
-
-    return candidates.find(Array.isArray) ?? [];
+  approve(
+    enrollmentId: number | string
+  ): Observable<unknown> {
+    return this.http.put(
+      `${this.baseUrl}/${enrollmentId}/approve`,
+      {}
+    );
   }
-  
+
+  // ========================================================
+  // DELETE
+  // ========================================================
+
+  delete(
+    enrollmentId: number | string
+  ): Observable<void> {
+    return this.http.delete<void>(
+      `${this.baseUrl}/${enrollmentId}`
+    );
+  }
 }

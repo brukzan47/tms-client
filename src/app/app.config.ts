@@ -20,11 +20,14 @@ import {
 
 import { routes } from './app.routes';
 
-import { credentialsInterceptor } from './interceptors/credentials.interceptor';
-
+import {
+  credentialsInterceptor
+} from './interceptors/credentials.interceptor';
 
 export const appConfig: ApplicationConfig = {
+
   providers: [
+
     provideZonelessChangeDetection(),
 
     provideRouter(
@@ -33,6 +36,7 @@ export const appConfig: ApplicationConfig = {
     ),
 
     provideHttpClient(
+
       withInterceptors([
         credentialsInterceptor
       ]),

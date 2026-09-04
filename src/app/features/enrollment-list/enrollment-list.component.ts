@@ -11,6 +11,8 @@ import {
   MatSort,
   MatSortModule
 } from '@angular/material/sort';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 
 import { EnrollmentStore } from '../../store/enrollment.store';
 import { Enrollment } from '../../models/enrollment.model';
@@ -21,7 +23,9 @@ import { Enrollment } from '../../models/enrollment.model';
   imports: [
     MatTableModule,
     MatPaginatorModule,
-    MatSortModule
+    MatSortModule,
+    MatButtonModule,
+    MatDialogModule
   ],
   templateUrl: './enrollment-list.component.html',
   styleUrl: './enrollment-list.component.scss'
@@ -29,6 +33,7 @@ import { Enrollment } from '../../models/enrollment.model';
 export class EnrollmentListComponent {
 
   readonly store = inject(EnrollmentStore);
+  readonly dialog = inject(MatDialog);
 
   readonly displayedColumns = [
     'studentName',
@@ -59,5 +64,18 @@ export class EnrollmentListComponent {
 
     // Load enrollments when the component is created.
     this.store.loadEnrollments();
+  }
+
+  onApprove(id: string): void {
+    console.log('Approve clicked for ID:', id);
+    this.store.approveEnrollment(id);
+  }
+
+  onDelete(id: string): void {
+    console.log('Delete clicked for ID:', id);
+    const confirmed = confirm('Are you sure you want to delete this enrollment?');
+    if (confirmed) {
+      this.store.deleteEnrollment(id);
+    }
   }
 }
